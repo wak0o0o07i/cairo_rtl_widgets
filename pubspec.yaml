@@ -1,12 +1,17 @@
 name: cairo_rtl_widgets
 description: Right-to-left Flutter form widgets styled for the Cairo font.
-version: 0.1.0
+version: 0.2.0
+repository: https://github.com/wak0o0o07i/cairo_rtl_widgets
 environment:
   sdk: ^3.0.0
   flutter: ">=3.16.0"
 dependencies:
   flutter:
     sdk: flutter
+  iraq_kit:
+    git: https://github.com/wak0o0o07i/iraq_kit
+  iraqi_tafqeet:
+    git: https://github.com/wak0o0o07i/iraqi_tafqeet
 dev_dependencies:
   flutter_test:
     sdk: flutter

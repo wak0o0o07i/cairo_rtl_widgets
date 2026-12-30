@@ -23,4 +23,26 @@ void main() {
     await tester.pumpWidget(wrap(const ArabicTextField(label: 'الاسم')));
     expect(find.text('الاسم'), findsOneWidget);
   });
+
+  testWidgets('phone field reports a parsed number', (tester) async {
+    IraqiPhone? phone;
+    await tester.pumpWidget(wrap(IraqiPhoneField(onChanged: (p) => phone = p)));
+    await tester.enterText(find.byType(TextFormField), '٠٧٧٠١٢٣٤٥٦٧');
+    expect(phone?.e164, '+9647701234567');
+    await tester.enterText(find.byType(TextFormField), '077');
+    expect(phone, isNull);
+  });
+
+  testWidgets('amount field formats and writes the words', (tester) async {
+    int? amount;
+    await tester.pumpWidget(wrap(IqdAmountField(onChanged: (v) => amount = v)));
+    await tester.enterText(find.byType(TextFormField), '٢٥٠٠٠');
+    await tester.pump();
+    expect(amount, 25000);
+    expect(find.text('25,000'), findsOneWidget);
+    expect(find.text('فقط خمسة وعشرون ألف دينار لا غير'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField), '');
+    await tester.pump();
+    expect(amount, isNull);
+  });
 }

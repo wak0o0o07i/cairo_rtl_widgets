@@ -4,4 +4,7 @@
 
 يجب أن يعرّف تطبيقك خط `Cairo` في `pubspec.yaml`.
 
-**الحالة: نسخة أولى لم تُشغَّل بعد.** للاختبار: `flutter test`
+```dart
+IraqiPhoneField(onChanged: (phone) => print(phone?.e164));
+IqdAmountField(onChanged: (dinars) => print(dinars));
+```
